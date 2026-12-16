@@ -17,7 +17,7 @@ export function ProductCard({ name, icon, summary, preview, status, children }: 
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface hover:border-primary/24 hover:bg-hover motion-safe:transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-3 tablet:max-cards:grid tablet:max-cards:grid-cols-[1fr_48%]">
+    <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface hover:border-primary/24 hover:bg-hover motion-safe:transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent has-focus-visible:outline-offset-3 tablet:max-cards:grid tablet:max-cards:grid-cols-[1fr_48%]">
       <div className="p-6 pb-0 max-[361px]:px-[18px] tablet:max-cards:self-center tablet:max-cards:pb-6 cards:p-[clamp(18px,2vw,30px)] cards:pb-0">
         <h3 className="text-[clamp(20px,1.6vw,24px)] leading-[1.3] font-[490] tracking-[-.032em]">
           <button
@@ -32,7 +32,7 @@ export function ProductCard({ name, icon, summary, preview, status, children }: 
             <Icon name="arrow" className="ml-auto size-[23px] -rotate-45 text-muted group-hover:text-primary motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
           </button>
         </h3>
-        <p className="mt-[13px] text-secondary tablet:text-[15px] cards:text-[clamp(14px,1.12vw,16px)] cards:max-wide:min-h-[3.1em]">
+        <p className="mt-[13px] text-muted tablet:text-[15px] cards:text-[clamp(14px,1.12vw,16px)] cards:max-wide:min-h-[3.1em]">
           {summary}
         </p>
       </div>
@@ -50,7 +50,7 @@ export function ProductCard({ name, icon, summary, preview, status, children }: 
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="m-auto w-[92%] max-w-[530px] rounded-[20px] border border-line bg-canvas text-primary backdrop:bg-[#08080e99] backdrop:backdrop-blur-[6px]"
+        className="m-auto w-[92%] max-w-[530px] rounded-[20px] border border-line bg-canvas text-primary backdrop:bg-ink/60 backdrop:backdrop-blur-[6px]"
       >
         <form method="dialog" className="absolute top-[15px] right-[15px]">
           <button aria-label="Close" className="rounded-full p-2.5 hover:bg-hover">
