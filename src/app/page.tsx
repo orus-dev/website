@@ -9,7 +9,7 @@ function Header() {
     <header className="border-b border-line">
       <nav
         aria-label="Main"
-        className="wrap flex h-[74px] items-center gap-4 text-sm font-[450] text-secondary max-[361px]:gap-[11px] max-[361px]:text-[13px] tablet:gap-[clamp(24px,2.8vw,44px)] tablet:text-[15px] cards:h-[84px]"
+        className="wrap flex h-[74px] items-center gap-4 text-sm font-[450] text-muted max-[361px]:gap-[11px] max-[361px]:text-[13px] tablet:gap-[clamp(24px,2.8vw,44px)] tablet:text-[15px] cards:h-[84px]"
       >
         <a href="#top" aria-label="Orus home" className="mr-auto">
           <Image
@@ -44,7 +44,7 @@ function Hero() {
           Focused tools.<br />
           <span className="text-muted">One ecosystem.</span>
         </h1>
-        <p className="mt-5 mb-[26px] max-w-[26em] text-[17px] text-secondary tablet:mt-[26px] tablet:mb-[34px] tablet:max-w-[23em] tablet:text-[clamp(16px,1.41vw,20px)] wide:max-w-[25.5em]">
+        <p className="mt-5 mb-[26px] max-w-[26em] text-[17px] text-muted tablet:mt-[26px] tablet:mb-[34px] tablet:max-w-[23em] tablet:text-[clamp(16px,1.41vw,20px)] wide:max-w-[25.5em]">
           Orus builds software for productivity and security, with a shared design language across every app.
         </p>
         <a className="action group" href="#products">
@@ -159,7 +159,7 @@ function Philosophy() {
 
 function Footer() {
   return (
-    <footer className="wrap flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line py-7 text-[13px] text-secondary tablet:gap-x-6 tablet:py-9 tablet:text-sm">
+    <footer className="wrap flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line py-7 text-[13px] text-muted tablet:gap-x-6 tablet:py-9 tablet:text-sm">
       <a href="#top" aria-label="Orus home">
         <Image src="/assets/orus.svg" alt="Orus" width={64} height={22} className="h-auto max-[361px]:w-[55px]" />
       </a>

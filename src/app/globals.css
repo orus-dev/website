@@ -12,8 +12,8 @@
   --breakpoint-tablet: 45.0625rem;
   --breakpoint-cards: 51.3125rem;
   --breakpoint-wide: 63.8125rem;
-  --color-ink: #15151d;
-  --color-paper: #fff;
+  --color-ink: #08090a;
+  --color-accent: #5e6ad2;
 }
 
 @theme inline {
@@ -24,6 +24,7 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-hover: var(--hover);
+  --color-action: var(--action);
 }
 
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
@@ -32,24 +33,26 @@
   :root {
     color-scheme: dark;
     --bg: var(--color-ink);
-    --fg: var(--color-paper);
-    --secondary: #b5b5bf;
-    --muted: #a0a0ab;
-    --line: #ffffff1c;
-    --surface: #ffffff06;
-    --hover: #ffffff0c;
+    --fg: #f7f8f8;
+    --secondary: #d0d6e0;
+    --muted: #8a8f98;
+    --line: rgb(255 255 255 / 8%);
+    --surface: #101112;
+    --hover: #161718;
+    --action: #e5e5e6;
     scroll-padding-top: 24px;
   }
 
   :root[data-theme="light"] {
     color-scheme: light;
-    --bg: var(--color-paper);
-    --fg: var(--color-ink);
-    --secondary: #595963;
-    --muted: #696974;
-    --line: #15151d22;
-    --surface: #15151d06;
-    --hover: #15151d0c;
+    --bg: #fff;
+    --fg: #232326;
+    --secondary: #50545b;
+    --muted: #62666d;
+    --line: rgb(8 9 10 / 10%);
+    --surface: #f7f8f8;
+    --hover: #eff0f1;
+    --action: #282a30;
   }
 
   html:has(dialog[open]) { overflow: hidden; }
@@ -58,7 +61,7 @@
     html { scroll-behavior: smooth; }
   }
 
-  :focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }
   button { cursor: pointer; }
   h2 { @apply text-[28px] leading-[1.2] font-medium tracking-[-.037em] tablet:text-[32px]; }
   kbd { @apply rounded-[5px] border border-line px-[5px] py-px text-[.8em] text-primary; }
@@ -70,7 +73,7 @@
   }
 
   .action {
-    @apply inline-flex min-h-[46px] items-center gap-[17px] rounded-[9px] bg-primary pr-[19px] pl-[22px] text-[15px] font-[550] text-canvas motion-safe:transition-colors hover:bg-primary/88 tablet:min-h-12;
+    @apply inline-flex min-h-[46px] items-center gap-[17px] rounded-[9px] bg-action pr-[19px] pl-[22px] text-[15px] font-[550] text-canvas motion-safe:transition-colors hover:bg-primary tablet:min-h-12;
   }
 
   .copy p {
