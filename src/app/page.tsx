@@ -1,284 +1,189 @@
-"use client";
+import Image from "next/image";
+import { Icon } from "@/components/icon";
+import { ProductCard } from "@/components/product-card";
+import { SocialLinks } from "@/components/social-links";
+import { ThemeToggle } from "@/components/theme-toggle";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import {
-  Github,
-  MessageSquare,
-  Shield,
-  Code2,
-  Rocket,
-  Users,
-  Heart,
-  ArrowRight,
-  Lock,
-  Sparkles,
-} from "lucide-react";
-import WebStuff from "@/components/Web";
-
-export default function HomePage() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const features = [
-    {
-      icon: Heart,
-      title: "Open Source First",
-      description:
-        "We love the open source community and all our projects are completely open source for everyone to use and contribute.",
-    },
-    {
-      icon: Users,
-      title: "Growing Community",
-      description:
-        "Join our thriving community full of beginners and pros. Learn, collaborate, and grow together.",
-    },
-    {
-      icon: Shield,
-      title: "Cybersecurity & Dev",
-      description:
-        "Building tools for developers and cybersecurity enthusiasts. Security-first approach to everything we create.",
-    },
-  ];
-
-  const values = [
-    {
-      icon: Rocket,
-      title: "Ecosystem Growth",
-      description:
-        "Expanding a network of internally-built startups through innovation and collaboration",
-    },
-    {
-      icon: Code2,
-      title: "Developer Tools",
-      description:
-        "Creating powerful, intuitive tools that make developers' lives easier",
-    },
-    {
-      icon: Lock,
-      title: "Security Focused",
-      description:
-        "Building with security in mind from day one, every single time",
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
+function Header() {
   return (
-    <WebStuff>
-      {/* Hero Section */}
-      <motion.section
-        className="relative z-10 px-6 py-20 lg:py-32 max-w-7xl mx-auto"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
+    <header className="border-b border-line">
+      <nav
+        aria-label="Main"
+        className="wrap flex h-[74px] items-center gap-4 text-sm font-[450] text-secondary max-[361px]:gap-[11px] max-[361px]:text-[13px] tablet:gap-[clamp(24px,2.8vw,44px)] tablet:text-[15px] cards:h-[84px]"
       >
-        <div className="text-center max-w-4xl mx-auto">
-          <motion.div variants={itemVariants} className="mb-6">
-            <span className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/20 rounded-full text-purple-400 text-sm">
-              <Sparkles className="w-4 h-4" />
-              Cybersecurity & Development Organization
-            </span>
-          </motion.div>
-
-          <motion.h1
-            variants={itemVariants}
-            className="text-5xl lg:text-7xl font-bold mb-6"
-          >
-            <span className="bg-linear-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
-              Hello, World!
-            </span>
-          </motion.h1>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-xl lg:text-2xl text-slate-300 mb-4 leading-relaxed"
-          >
-            Welcome to{" "}
-            <span className="text-purple-400 font-semibold">ORUS</span>, a
-            cybersecurity & dev organization,
-          </motion.p>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-2xl lg:text-3xl font-bold text-white mb-12"
-          >
-            Simply for developers.
-          </motion.p>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
-            <motion.a
-              href="/projects"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-linear-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 rounded-lg font-semibold text-lg shadow-lg shadow-purple-500/50"
-              whileHover={{
-                scale: 1.01,
-                boxShadow: "0 20px 50px rgba(168, 85, 247, 0.4)",
-              }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            >
-              View Our Projects
-              <ArrowRight className="w-5 h-5" />
-            </motion.a>
-
-            <motion.a
-              href="https://github.com/orus-dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-purple-500 hover:bg-purple-500/15 rounded-lg font-semibold text-lg transition-all"
-              whileTap={{ scale: 0.95 }}
-            >
-              Follow us on
-              <Github className="w-5 h-5" />
-            </motion.a>
-          </motion.div>
+        <a href="#top" aria-label="Orus home" className="mr-auto">
+          <Image
+            src="/assets/orus.svg" alt="Orus" width={87} height={30}
+            className="h-auto w-[68px] max-[361px]:w-[55px] tablet:w-[87px]"
+          />
+        </a>
+        <a href="#products" className="hover:text-primary">Products</a>
+        <a href="#philosophy" className="hover:text-primary">Philosophy</a>
+        <div className="hidden items-center gap-[inherit] tablet:flex">
+          <SocialLinks />
         </div>
-      </motion.section>
-
-      {/* Features Section */}
-      <motion.section
-        className="relative z-10 px-6 py-20 max-w-7xl mx-auto"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={containerVariants}
-      >
-        <div className="grid md:grid-cols-3 gap-8">
-          {features.map((feature, i) => (
-            <motion.div
-              key={i}
-              variants={itemVariants}
-              whileHover={{ y: -8 }}
-              className="relative group"
-            >
-              <div className="absolute inset-0 bg-linear-to-r from-purple-500/20 to-blue-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all" />
-              <div className="relative bg-slate-900/50 backdrop-blur border border-slate-700 hover:border-purple-500/50 rounded-2xl p-8 transition-all h-full">
-                <div className="inline-flex items-center justify-center w-14 h-14 bg-purple-500/10 rounded-xl mb-6">
-                  <feature.icon className="w-7 h-7 text-purple-400" />
-                </div>
-
-                <h3 className="text-2xl font-semibold mb-3 group-hover:text-purple-400 transition-colors">
-                  {feature.title}
-                </h3>
-
-                <p className="text-slate-400 leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+        <div className="flex items-center tablet:before:mr-3 tablet:before:h-5 tablet:before:border-l tablet:before:border-line">
+          <ThemeToggle />
         </div>
-      </motion.section>
+      </nav>
+    </header>
+  );
+}
 
-      {/* What We Do Section */}
-      <motion.section
-        className="relative z-10 px-6 py-20 max-w-7xl mx-auto"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={containerVariants}
-      >
-        <motion.div variants={itemVariants} className="text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-linear-to-r from-white to-purple-200 bg-clip-text text-transparent">
-            An Organization Built to Launch Startups
-          </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            ORUS is an organization focused on building and structuring multiple
-            startups under one ecosystem, from cybersecurity to developer tools,
-            with a strong foundation in engineering and innovation.
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {values.map((value, i) => (
-            <motion.div
-              key={i}
-              variants={itemVariants}
-              className="bg-slate-900/30 backdrop-blur border border-slate-800 hover:border-purple-500/30 rounded-xl p-6 transition-colors"
-            >
-              <value.icon className="w-10 h-10 text-purple-400 mb-4" />
-              <h4 className="text-xl font-semibold mb-2">{value.title}</h4>
-              <p className="text-slate-400">{value.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* CTA Section */}
-      <motion.section
-        className="relative z-10 px-6 py-20 max-w-5xl mx-auto"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={containerVariants}
-      >
-        <motion.div
-          variants={itemVariants}
-          className="relative overflow-hidden bg-linear-to-r from-purple-500/10 to-blue-500/10 backdrop-blur border border-purple-500/20 rounded-3xl p-12 text-center"
+function Hero() {
+  return (
+    <section
+      aria-labelledby="headline"
+      className="grid gap-[54px] pt-14 pb-[50px] tablet:flex tablet:items-center tablet:justify-between tablet:gap-0 tablet:py-[clamp(68px,5.65vw,86px)]"
+    >
+      <div className="flex-none">
+        <h1
+          id="headline"
+          className="text-[clamp(35px,11.5vw,62px)] leading-[1.06] font-[510] tracking-[-.049em] tablet:text-[clamp(48px,5.8vw,82px)] tablet:leading-[1.04]"
         >
-          <div className="absolute inset-0 bg-linear-to-r from-purple-500/5 to-blue-500/5" />
+          Focused tools.<br />
+          <span className="text-muted">One ecosystem.</span>
+        </h1>
+        <p className="mt-5 mb-[26px] max-w-[26em] text-[17px] text-secondary tablet:mt-[26px] tablet:mb-[34px] tablet:max-w-[23em] tablet:text-[clamp(16px,1.41vw,20px)] wide:max-w-[25.5em]">
+          Orus builds software for productivity and security, with a shared design language across every app.
+        </p>
+        <a className="action group" href="#products">
+          Explore products
+          <Icon name="arrow" className="size-5 rotate-90 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" />
+        </a>
+      </div>
+      <div className="sculpture relative mx-auto w-[74%] tablet:mr-[1%] tablet:ml-0 tablet:w-[39%] wide:mr-[3.4%] light:after:opacity-40">
+        <Image
+          src="/assets/cut.webp" alt="" width={1264} height={1226}
+          preload unoptimized className="h-auto w-full"
+        />
+      </div>
+    </section>
+  );
+}
 
-          <div className="relative">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-              Ready to Join ORUS?
-            </h2>
-            <p className="text-slate-300 text-lg mb-8 max-w-2xl mx-auto">
-              Whether you're a beginner or a pro, there's a place for you in our
-              community. Let's build something amazing together.
-            </p>
+function Products() {
+  return (
+    <section id="products" aria-labelledby="products-title" className="border-t border-line py-12 max-[461px]:pt-[34px] cards:pt-11 cards:pb-[88px]">
+      <h2 id="products-title">Products</h2>
+      <div className="mt-6 grid gap-4 tablet:mt-[30px] cards:grid-cols-3 cards:gap-3 wide:gap-[clamp(14px,1.5vw,22px)]">
+        <ProductCard
+          name="Orus Mail"
+          icon="mail"
+          summary="One inbox for all your accounts."
+          preview="/assets/inbox.svg"
+          status="Productivity · Prototype"
+        >
+          <p>
+            Checking two email accounts can mean keeping two apps open. We’re designing Mail
+            to bring those accounts into one inbox while keeping the sending address clear in every reply.
+          </p>
+          <p>
+            In the prototype, <kbd>J</kbd> and <kbd>K</kbd> move through the inbox.
+            Press <kbd>Space</kbd> to preview a message or <kbd>R</kbd> to start a reply.
+          </p>
+        </ProductCard>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.a
-                href="https://discord.gg/HFRsNxfCqT"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-600 hover:bg-purple-500 rounded-lg font-semibold text-lg transition-colors"
-                whileTap={{ scale: 0.95 }}
-              >
-                <MessageSquare className="w-5 h-5" />
-                Join Discord Community
-              </motion.a>
+        <ProductCard
+          name="Orus Calendar"
+          icon="calendar"
+          summary="Your calendars, side by side."
+          preview="/assets/week.svg"
+          status="Productivity · Concept"
+        >
+          <p>
+            Calendar is the next app we’re exploring after Mail. The idea is to see work
+            and personal schedules side by side and spot conflicts before accepting an invitation.
+          </p>
+          <p>
+            Opening an invite from Mail should take you straight to that time in Calendar,
+            with the same shortcuts for searching and moving between accounts.
+          </p>
+        </ProductCard>
 
-              <motion.a
-                href="https://github.com/orus-dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-slate-600 hover:border-slate-400 rounded-lg font-semibold text-lg transition-colors"
-                whileTap={{ scale: 0.95 }}
-              >
-                <Github className="w-5 h-5" />
-                Explore on GitHub
-              </motion.a>
-            </div>
-          </div>
-        </motion.div>
-      </motion.section>
-    </WebStuff>
+        <ProductCard
+          name="Ghost Net"
+          icon="ghost"
+          summary="An open protocol for private networks."
+          preview="/assets/network.svg"
+          status="Security · Open specification"
+        >
+          <p>
+            Ghost Net is an Orus research project on privacy in networked applications.
+            Its specification explores how services can recognize a returning user through
+            a cryptographic key without asking for personal details.
+          </p>
+          <a className="action mt-[26px]" href="https://github.com/orus-dev/ghostnet" target="_blank" rel="noopener noreferrer">
+            Read the specification
+            <Icon name="arrow" className="size-5 -rotate-45" />
+          </a>
+        </ProductCard>
+      </div>
+    </section>
+  );
+}
+
+function Philosophy() {
+  return (
+    <section
+      id="philosophy"
+      aria-labelledby="philosophy-title"
+      className="grid gap-8 border-t border-line py-12 cards:grid-cols-[1fr_2fr] cards:gap-0 cards:pt-[82px] cards:pb-[108px]"
+    >
+      <h2 id="philosophy-title">Philosophy</h2>
+      <div className="copy max-w-[650px]">
+        <h3 className="mb-6 text-[clamp(25px,2.5vw,34px)] leading-[1.2] font-[490] tracking-[-.032em]">
+          Every app has its own job.<br />
+          <span className="text-muted">What you learn in one should carry over.</span>
+        </h3>
+        <p>
+          Reading a thread and planning a week call for different layouts. That’s why we’re
+          designing Mail and Calendar as separate apps. The shortcuts you use to search,
+          switch accounts or run a command should feel familiar in both.
+        </p>
+        <p>
+          Our roots are in open source security software. We publish projects like Ghost Net
+          so anyone can read the design, question its assumptions and help improve it.
+        </p>
+        <a
+          className="mt-[26px] inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline"
+          href="https://github.com/orgs/orus-dev/repositories" target="_blank" rel="noopener noreferrer"
+        >
+          Explore our repositories
+          <Icon name="arrow" className="size-5 -rotate-45" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="wrap flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line py-7 text-[13px] text-secondary tablet:gap-x-6 tablet:py-9 tablet:text-sm">
+      <a href="#top" aria-label="Orus home">
+        <Image src="/assets/orus.svg" alt="Orus" width={64} height={22} className="h-auto max-[361px]:w-[55px]" />
+      </a>
+      <span>© 2026 Orus</span>
+      <nav aria-label="Social profiles" className="order-last flex w-full gap-6 tablet:order-none tablet:ml-auto tablet:w-auto">
+        <SocialLinks />
+      </nav>
+      <a href="#top" className="ml-auto inline-flex items-center gap-1.5 hover:text-primary tablet:ml-4">
+        Back to top <Icon name="arrow" className="size-5 -rotate-90" />
+      </a>
+    </footer>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <main className="wrap">
+        <Hero />
+        <Products />
+        <Philosophy />
+      </main>
+      <Footer />
+    </>
   );
 }

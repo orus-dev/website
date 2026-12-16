@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { ReactNode } from "react";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "ORUS | The community cybersecurity organization",
-  description: "Hello World! 👋 Welcome to ORUS, a cybersecurity & dev organization,",
+  title: "Orus — Focused tools. One ecosystem.",
+  description:
+    "Orus builds focused tools for productivity and security. Explore Orus Mail, Orus Calendar and Ghost Net.",
+  icons: { icon: "/assets/favicon.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Restore the saved theme before the first paint, even on a statically rendered page.
+const restoreTheme = `
+  try {
+    if (localStorage.getItem('orus-theme') === 'light') {
+      document.documentElement.dataset.theme = 'light';
+    }
+  } catch {}
+`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" id="top" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
+      </head>
+      <body className="bg-canvas font-sans leading-[1.55] tracking-[-.012em] text-primary antialiased">
         {children}
       </body>
     </html>
