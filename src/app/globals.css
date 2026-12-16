@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/geist.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: Geist, sans-serif;
+  --breakpoint-tablet: 45.0625rem;
+  --breakpoint-cards: 51.3125rem;
+  --breakpoint-wide: 63.8125rem;
+  --color-ink: #15151d;
+  --color-paper: #fff;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-primary: var(--fg);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+}
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: var(--color-ink);
+    --fg: var(--color-paper);
+    --secondary: #b5b5bf;
+    --muted: #a0a0ab;
+    --line: #ffffff1c;
+    --surface: #ffffff06;
+    --hover: #ffffff0c;
+    scroll-padding-top: 24px;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: var(--color-paper);
+    --fg: var(--color-ink);
+    --secondary: #595963;
+    --muted: #696974;
+    --line: #15151d22;
+    --surface: #15151d06;
+    --hover: #15151d0c;
+  }
+
+  html:has(dialog[open]) { overflow: hidden; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
+  button { cursor: pointer; }
+  h2 { @apply text-[28px] leading-[1.2] font-medium tracking-[-.037em] tablet:text-[32px]; }
+  kbd { @apply rounded-[5px] border border-line px-[5px] py-px text-[.8em] text-primary; }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-[88%] max-w-[480px] tablet:w-[89%] tablet:max-w-[1180px] wide:w-[84%];
+  }
+
+  .action {
+    @apply inline-flex min-h-[46px] items-center gap-[17px] rounded-[9px] bg-primary pr-[19px] pl-[22px] text-[15px] font-[550] text-canvas motion-safe:transition-colors hover:bg-primary/88 tablet:min-h-12;
+  }
+
+  .copy p {
+    @apply mt-4 text-[17px] leading-[1.65] text-secondary;
+  }
+
+  .sculpture::after {
+    content: "";
+    position: absolute;
+    inset: 101% 8% -9%;
+    background: radial-gradient(ellipse, #0004, transparent 70%);
+    filter: blur(9px);
+  }
+}
