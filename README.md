@@ -33,3 +33,7 @@ and password to Supabase Auth. Without configuration the form stays disabled.
    role key here.
 3. Restart the dev server or rebuild for deployment. Next.js embeds these values
    at build time.
+
+Enter the latest email code on the verification screen. To resume later, open
+`/register` and choose **Continue email verification**. Enter the same address
+and use **Resend code** if needed. Verification ends its own Supabase session.
