@@ -1,22 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient, type AuthError } from "@supabase/supabase-js";
 import { Icon } from "@/components/icon";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-const unavailable = "Registration is temporarily unavailable. Please try again later.";
+const registrationUnavailable = "Registration is temporarily unavailable. Please try again later.";
+const signInUnavailable = "Sign-in is temporarily unavailable. Please try again later.";
 const heading = "text-[34px] leading-[1.12] font-[510] tracking-[-.04em] tablet:text-[40px]";
 const input = "mt-2 h-12 w-full rounded-[9px] border border-muted/45 bg-surface px-3.5 text-base font-normal text-primary";
 const link = "text-sm font-medium underline underline-offset-4 hover:text-secondary";
 
-type Action = "register" | "verify" | "resend";
-type Step = "register" | "verify" | "verified";
+type Mode = "register" | "sign-in";
+type Action = Mode | "verify" | "resend";
+type Step = "credentials" | "verify" | "verified" | "signed-in";
 
 function requestError(action: Action, error: AuthError) {
   if (error.status === 429) return "Too many requests. Please wait before trying again.";
   if (error.code === "email_address_invalid") return "Enter a valid email address.";
+  if (action === "sign-in") {
+    if (error.code === "invalid_credentials") return "Incorrect email or password. Please try again.";
+    return signInUnavailable;
+  }
   if (action === "verify") {
     if (error.code === "otp_expired" || error.code === "validation_failed" || error.status === 403) {
       return "This code is invalid or expired. Check the address and latest code, or request a new one.";
@@ -35,14 +41,14 @@ function requestError(action: Action, error: AuthError) {
       return "Choose a stronger password. Try a longer, unique passphrase.";
     case "signup_disabled":
     case "email_provider_disabled":
-      return unavailable;
+      return registrationUnavailable;
     default:
       return "We couldn’t complete registration. Please try again.";
   }
 }
 
-export function RegistrationForm() {
-  const [step, setStep] = useState<Step>("register");
+export function AccountForm({ mode }: { mode: Mode }) {
+  const [step, setStep] = useState<Step>("credentials");
   const [email, setEmail] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState<Action | null>(null);
@@ -52,6 +58,8 @@ export function RegistrationForm() {
   const password = useRef<HTMLInputElement>(null);
   const code = useRef<HTMLInputElement>(null);
   const client = useRef<ReturnType<typeof createClient> | null>(null);
+  const signingIn = mode === "sign-in";
+  const unavailable = signingIn ? signInUnavailable : registrationUnavailable;
 
   useEffect(() => {
     if (step === "verify") {
@@ -71,6 +79,20 @@ export function RegistrationForm() {
     setStep(next);
   }
 
+  async function discardSession() {
+    if (!client.current) return;
+    // Never reuse a verification session if Supabase can't revoke it.
+    const { auth } = client.current;
+    try {
+      const { error } = await auth.signOut({ scope: "local" });
+      if (!error) return;
+    } catch {
+      // The client holds the only in-memory copy of this session.
+    }
+    client.current = null;
+    await auth.dispose();
+  }
+
   async function request(action: Action) {
     if (pending || !url || !key || !address.current?.reportValidity()) return;
 
@@ -83,20 +105,34 @@ export function RegistrationForm() {
       const { auth } = client.current;
       const trimmedEmail = email.trim();
 
-      if (action === "register") {
+      if (action === "sign-in" || action === "register") {
         if (!password.current) return;
-        const { data, error } = await auth.signUp({
-          email: trimmedEmail,
-          password: password.current.value,
-        });
+        const credentials = { email: trimmedEmail, password: password.current.value };
+        if (action === "register") {
+          const { data, error } = await auth.signUp(credentials);
+          if (error) {
+            setError(requestError(action, error));
+          } else if (!data.user || data.session) {
+            // Email confirmation must be enabled on the project.
+            if (data.session) await discardSession();
+            setError(registrationUnavailable);
+          } else {
+            goTo("verify");
+          }
+          return;
+        }
 
-        if (error) {
-          setError(requestError(action, error));
-        } else if (!data.user || data.session) {
-          // Email confirmation must be enabled on the project.
-          setError(unavailable);
-        } else {
+        const { data, error } = await auth.signInWithPassword(credentials);
+        if (error?.code === "email_not_confirmed") {
           goTo("verify");
+        } else if (error) {
+          setError(requestError(action, error));
+        } else if (data.session && data.user.email && data.user.email_confirmed_at) {
+          setEmail(data.user.email);
+          goTo("signed-in");
+        } else {
+          if (data.session) await discardSession();
+          setError(signInUnavailable);
         }
         return;
       }
@@ -118,12 +154,11 @@ export function RegistrationForm() {
         email: trimmedEmail,
         token: code.current.value.trim(),
       });
+      if (data.session) await discardSession();
       if (error) {
         setError(requestError(action, error));
       } else if (data.user?.email_confirmed_at) {
         goTo("verified");
-        // Verification issues a session. End only this session, leaving other devices alone.
-        if (data.session) await auth.signOut({ scope: "local" });
       } else {
         setError("We couldn’t confirm this address. Please try again.");
       }
@@ -134,9 +169,16 @@ export function RegistrationForm() {
     }
   }
 
-  function submit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (step !== "verified") void request(step);
+  if (step === "signed-in") {
+    return (
+      <section role="status" tabIndex={-1} ref={(node) => node?.focus()}>
+        <h1 className={heading}>You’re signed in</h1>
+        <p className="mt-4 text-secondary">
+          Orus Account <strong className="block font-medium wrap-anywhere text-primary">{email}</strong>
+        </p>
+        <a href="/" className="action mt-7">Return to Orus <Icon name="arrow" /></a>
+      </section>
+    );
   }
 
   if (step === "verified") {
@@ -147,27 +189,47 @@ export function RegistrationForm() {
           Your Orus Account is ready. Use <strong className="font-medium wrap-anywhere text-primary">{email.trim()}</strong> and
           your password to sign in.
         </p>
-        <a href="/" className="action mt-7">Return to Orus <Icon name="arrow" /></a>
+        {signingIn ? (
+          <button type="button" className="action mt-7" onClick={() => goTo("credentials")}>
+            Sign in <Icon name="arrow" />
+          </button>
+        ) : (
+          <a href="/sign-in" className="action mt-7">Sign in <Icon name="arrow" /></a>
+        )}
       </section>
     );
   }
 
   const verifying = step === "verify";
   const busy = pending !== null;
+  const title = signingIn ? <>Sign in to your<br />Orus Account</> : <>Create your<br />Orus Account</>;
+  const description = signingIn
+    ? "Use your registered email address and password."
+    : "Use your existing email address. We’ll send you a verification code.";
+  const submitLabel = signingIn
+    ? (busy ? "Signing in…" : "Sign in")
+    : (busy ? "Submitting…" : "Create account");
   return (
     <>
-      <h1 className={heading}>{verifying ? "Verify your email" : <>Create your<br />Orus Account</>}</h1>
+      <h1 className={heading}>{verifying ? "Verify your email" : title}</h1>
       <p className="mt-4 text-secondary">
         {verifying
-          ? "Enter the email address you registered with and the latest code from Orus."
-          : "Use your existing email address. We’ll send you a verification code."}
+          ? "Enter the latest code from Orus to verify your email before signing in."
+          : description}
       </p>
-      <form onSubmit={submit} onChange={clearFeedback} className="mt-8">
+      <form
+        className="mt-8"
+        onChange={clearFeedback}
+        onSubmit={(event) => {
+          event.preventDefault();
+          void request(verifying ? "verify" : mode);
+        }}
+      >
         <fieldset disabled={busy || !url || !key} className="grid gap-5 text-sm font-medium">
           <label>
             Email address
             <input
-              ref={address} className={input} type="email" autoComplete="email" required
+              ref={address} className={input} type="email" autoComplete={signingIn && !verifying ? "username" : "email"} required
               value={email} onChange={(event) => setEmail(event.target.value)}
             />
           </label>
@@ -196,7 +258,7 @@ export function RegistrationForm() {
               <div className="relative">
                 <input
                   ref={password} id="password" className={input + " pr-20"}
-                  type={showPassword ? "text" : "password"} autoComplete="new-password" required
+                  type={showPassword ? "text" : "password"} autoComplete={signingIn ? "current-password" : "new-password"} required
                 />
                 <button
                   type="button" className="absolute inset-y-0 right-0 mt-2 px-4 text-muted hover:text-primary"
@@ -215,12 +277,21 @@ export function RegistrationForm() {
           >
             {verifying
               ? (pending === "verify" ? "Verifying…" : "Verify email")
-              : (pending === "register" ? "Submitting…" : "Create account")}
+              : submitLabel}
             {!busy && <Icon name="arrow" />}
           </button>
-          <button type="button" className={link + " justify-self-center"} onClick={() => goTo(verifying ? "register" : "verify")}>
-            {verifying ? "Back to registration" : "Continue email verification"}
-          </button>
+          {verifying ? (
+            <button type="button" className={link + " justify-self-center"} onClick={() => goTo("credentials")}>
+              {signingIn ? "Back to sign in" : "Back to registration"}
+            </button>
+          ) : signingIn ? (
+            <a href="/register" className={link + " justify-self-center"}>Create an Orus Account</a>
+          ) : (
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+              <button type="button" className={link} onClick={() => goTo("verify")}>Continue email verification</button>
+              <a href="/sign-in" className={link}>Sign in</a>
+            </div>
+          )}
         </fieldset>
       </form>
     </>

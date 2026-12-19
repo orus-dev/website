@@ -20,10 +20,11 @@ The homepage lives in `src/app/page.tsx`. Edit the shared Instagram and GitHub p
 in `src/components/social-links.tsx`. Theme tokens are in `src/app/globals.css`.
 The Cut wordmark, illustrations, Geist font and font license are in `public/assets/`.
 
-## Account registration
+## Orus Accounts
 
-Open [Register](http://localhost:3000/register) directly. The form submits email
-and password to Supabase Auth. Without configuration the form stays disabled.
+Open [Register](http://localhost:3000/register) or [Sign in](http://localhost:3000/sign-in)
+directly. Both forms submit email and password to Supabase Auth. Without
+configuration the forms stay disabled.
 
 1. Set up the database migration, Before User Created hook and email confirmation
    template in the private `orus` repository under `infra/supabase`. Adding
@@ -37,3 +38,8 @@ and password to Supabase Auth. Without configuration the form stays disabled.
 Enter the latest email code on the verification screen. To resume later, open
 `/register` and choose **Continue email verification**. Enter the same address
 and use **Resend code** if needed. Verification ends its own Supabase session.
+
+Signing in before confirmation opens the same verification step. After verifying,
+sign in with your password. A successful sign-in shows the email returned by Auth.
+The website keeps the session in memory only. Reloading the page requires signing
+in again.
