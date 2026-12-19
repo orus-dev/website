@@ -19,3 +19,17 @@ npm start
 The homepage lives in `src/app/page.tsx`. Edit the shared Instagram and GitHub profiles
 in `src/components/social-links.tsx`. Theme tokens are in `src/app/globals.css`.
 The Cut wordmark, illustrations, Geist font and font license are in `public/assets/`.
+
+## Account registration
+
+Open [Register](http://localhost:3000/register) directly. The form submits email
+and password to Supabase Auth. Without configuration the form stays disabled.
+
+1. Set up the database migration, Before User Created hook and email confirmation
+   template in the private `orus` repository under `infra/supabase`. Adding
+   the SQL function alone does not restrict registration.
+2. Copy `.env.example` to `.env.local` and fill in the project's API URL and
+   publishable key. Both values ship to browsers. Never use a secret or service
+   role key here.
+3. Restart the dev server or rebuild for deployment. Next.js embeds these values
+   at build time.
